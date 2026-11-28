@@ -1,0 +1,10 @@
+tile.simpleterminal.terminal.name=简易存储终端
+gui.simpleterminal.search=搜索物品...
+gui.simpleterminal.status=存储
+gui.simpleterminal.scroll=滚动
+gui.simpleterminal.empty=范围内没有存储容器
+gui.simpleterminal.loading=读取存储中...
+gui.simpleterminal.sort=排序
+gui.simpleterminal.sort.name=名称 A-Z
+gui.simpleterminal.sort.count=数量
+gui.simpleterminal.sort.type=种类
