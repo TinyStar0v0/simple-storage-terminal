@@ -1,0 +1,9 @@
+* text=auto
+
+*.java linguist-language=Java
+*.ps1 linguist-language=PowerShell
+*.lang linguist-documentation
+*.md linguist-documentation
+LICENSE linguist-documentation
+COPYING linguist-documentation
+NOTICE linguist-documentation

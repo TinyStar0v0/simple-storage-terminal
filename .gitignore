@@ -1,0 +1,18 @@
+# Build outputs
+*.jar
+!libs/.gitkeep
+
+# Local Minecraft/Forge/NEI binaries
+tools/*.jar
+libs/*.jar
+
+# Temporary artifacts
+*.class
+*.log
+crop_items.png
+*.pyc
+
+# IDE
+.idea/
+*.iml
+.vscode/

@@ -1,0 +1,24 @@
+[
+  {
+    "modid": "simpleterminal",
+    "name": "Simple Storage Terminal",
+    "description": "A cheap, powerless storage terminal that reads every storage container around it. Place it next to chests, barrels or a drawer controller: the terminal shows the combined contents, lets you search, sort and take items out, and automatically stores items you shift-click into it.",
+    "version": "1.2.1",
+    "mcversion": "1.7.10",
+    "url": "",
+    "authorList": ["simpleterminal"],
+    "credits": "Inspired by AE2's ME Terminal, Tom's Simple Storage and Functional Storage.",
+    "logoFile": "",
+    "screenshots": [],
+    "parent": ""
+  }
+]
+
+
+
+
+
+
+
+
+
