@@ -3,7 +3,6 @@
 A small 1.7.10 Forge mod: place a **Simple Storage Terminal** block and it scans storage containers in a configurable radius, presenting their contents in an AE2-style item-management GUI. **No power, no cables, no AE2 dependency.**
 
 > Target: GTNH 2.9.2 / Forge 1.7.10-10.13.4.1614.
-> Version: `1.2.1`.
 > This repository contains source code only; no Mojang/Forge/GTNH jars are redistributed.
 
 ## Features
