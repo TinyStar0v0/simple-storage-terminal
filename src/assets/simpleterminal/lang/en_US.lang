@@ -1,0 +1,10 @@
+tile.simpleterminal.terminal.name=Simple Storage Terminal
+gui.simpleterminal.search=Search items...
+gui.simpleterminal.status=Stored
+gui.simpleterminal.scroll=Scroll
+gui.simpleterminal.empty=No storage containers nearby
+gui.simpleterminal.loading=Reading storage...
+gui.simpleterminal.sort=Sort
+gui.simpleterminal.sort.name=Name A-Z
+gui.simpleterminal.sort.count=Count
+gui.simpleterminal.sort.type=Type
