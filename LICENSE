@@ -1,0 +1,71 @@
+Simple Storage Terminal Source-Available Non-Commercial License 1.0
+Copyright (c) 2026 TinyStar0v0
+
+This license is inspired by the GNU LGPL-3.0, but it is NOT the GNU LGPL and
+is NOT OSI-approved. It adds non-commercial and attribution restrictions that
+are incompatible with LGPL-3.0. The original author deliberately uses this
+custom license instead of mislabelling the project as LGPL.
+
+1. Grant
+
+Subject to the terms below, you are granted a worldwide, royalty-free,
+non-exclusive license to:
+
+  a. use the software for personal, educational, or other non-commercial
+     purposes;
+  b. copy and redistribute the software, in source or compiled form, for
+     non-commercial purposes;
+  c. modify the software and distribute modified versions for non-commercial
+     purposes, provided the conditions in Section 3 are met.
+
+2. Non-Commercial Restriction
+
+Commercial use is NOT permitted. This includes, without limitation:
+
+  a. selling the software or any modified version;
+  b. paid access, paid downloads, subscriptions, or paywalls;
+  c. including the software in a commercial modpack, a paid server, or any
+     product or service offered for payment;
+  d. using the software in a business, factory, or other for-profit
+     environment.
+
+Free, non-commercial modpacks (including GTNH-style community packs) are
+permitted, provided they comply with Section 3.
+
+3. Attribution and Source
+
+  a. Any redistribution of the software or a modified version must retain this
+     license file and the NOTICE file.
+  b. Any modified mod or modpack that includes the software must clearly credit
+     the original author, TinyStar0v0, and include a link to the original
+     source repository:
+     https://github.com/TinyStar0v0/simple-storage-terminal
+  c. If you distribute a modified version, you must make the complete
+     corresponding source code of your modifications available under this same
+     license, at no charge, together with the distribution.
+  d. You may not remove or alter copyright, attribution, or license notices.
+
+4. No Trademark License
+
+This license does not grant permission to use the names, logos, or trademarks
+of the author, Mojang, Forge, GTNH, or any other project, except for factual
+attribution as required above.
+
+5. No Warranty
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN
+ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION
+WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+6. Termination
+
+Any breach of this license terminates your rights immediately. You may
+reinstate rights only with the author's written permission.
+
+7. Contact
+
+For commercial licensing, exceptions, or permission beyond this license,
+contact the original author through the repository's issue tracker.
