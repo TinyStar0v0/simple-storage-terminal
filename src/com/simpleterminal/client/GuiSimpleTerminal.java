@@ -189,13 +189,18 @@ public class GuiSimpleTerminal extends GuiContainer {
                 GL11.glDisable(GL11.GL_BLEND);
                 GL11.glColor4f(1.0F, 1.0F, 1.0F, 1.0F);
             }
+            // func_146982_a/RenderItem disables GL_TEXTURE_2D after each item;
+            // vanilla re-enables it per slot. Re-enable before every item or only
+            // the first icon (and all count text) is textured.
+            GL11.glEnable(GL11.GL_TEXTURE_2D);
             drawVanillaItem(rendered, x, y);
         }
         RenderHelper.func_74518_a();
 
         GL11.glDisable(GL11.GL_LIGHTING);
-        // Counts are drawn after the zLevel-100 block models; with depth test on
-        // the model would cover the number.
+        GL11.glEnable(GL11.GL_TEXTURE_2D);
+        // Counts are drawn after the item models; with depth test on the model
+        // could cover the number.
         GL11.glDisable(GL11.GL_DEPTH_TEST);
         for (int i = start; i < end; i++) {
             long count = visibleCounts.get(i);
