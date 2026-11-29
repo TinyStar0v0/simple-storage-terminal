@@ -14,6 +14,7 @@ public final class ModConfig {
     public static int range = 8;
     public static int scanInterval = 20;
     public static boolean acceptAllInventories = true;
+    public static boolean allowExternalExtraction = true;
     public static int maxEntries = 512;
     public static String[] blacklist = new String[0];
 
@@ -27,6 +28,11 @@ public final class ModConfig {
 
         range = config.getInt("range", "general", 8, 2, 16, "Horizontal/vertical radius scanned for inventories.");
         scanInterval = config.getInt("scanInterval", "general", 20, 5, 200, "Ticks between inventory rescans.");
+        allowExternalExtraction = config.getBoolean(
+            "allowExternalExtraction",
+            "general",
+            true,
+            "Allow pipes/hoppers/other mods to extract items through the terminal. Disable if pipe polling causes lag.");
         acceptAllInventories = config.getBoolean(
             "acceptAllInventories",
             "general",
@@ -57,3 +63,4 @@ public final class ModConfig {
         return new ArrayList<>(Arrays.asList(blacklist));
     }
 }
+
