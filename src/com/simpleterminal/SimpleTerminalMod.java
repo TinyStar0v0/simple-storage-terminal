@@ -34,7 +34,7 @@ public class SimpleTerminalMod {
 
     public static final String MODID = "simpleterminal";
     public static final String NAME = "Simple Crafting Terminal";
-    public static final String VERSION = "1.2.2";
+    public static final String VERSION = "1.2.3";
 
     public static SimpleTerminalMod INSTANCE;
     public static final Log LOG = new Log();
@@ -154,6 +154,7 @@ public class SimpleTerminalMod {
         }
     }
 }
+
 
 
 
