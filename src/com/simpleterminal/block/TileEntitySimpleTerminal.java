@@ -22,6 +22,7 @@ import com.simpleterminal.SimpleTerminalMod;
 import com.simpleterminal.container.ContainerSimpleTerminal;
 import com.simpleterminal.network.MessageSnapshot;
 import com.simpleterminal.storage.NetworkEntry;
+import com.simpleterminal.ModConfig;
 import com.simpleterminal.storage.StorageNetwork;
 
 /** The terminal block's server-side state. */
@@ -173,13 +174,24 @@ public class TileEntitySimpleTerminal extends TileEntity implements ISidedInvent
 
     @Override
     public ItemStack func_70298_a(int slot, int amount) {
-        // Read-only external view. Use the terminal GUI (or NEI) to take items.
-        return null;
+        if (!ModConfig.allowExternalExtraction || amount <= 0) return null;
+        ensureCache();
+        if (slot < 0 || slot >= cachedEntries.size()) return null;
+        NetworkEntry entry = cachedEntries.get(slot);
+        if (entry.count <= 0) return null;
+        StorageNetwork net = getNetwork();
+        if (net == null) return null;
+        int want = Math.min(amount, (int) Math.min(entry.count, 64L));
+        ItemStack taken = net.extract(entry.display, want);
+        cacheEntries(net);
+        if (func_145831_w() != null) cacheTime = func_145831_w().func_82737_E();
+        cacheReady = true;
+        return taken;
     }
 
     @Override
     public ItemStack func_70304_b(int slot) {
-        return null;
+        return func_70298_a(slot, 64);
     }
 
     @Override
@@ -250,7 +262,7 @@ public class TileEntitySimpleTerminal extends TileEntity implements ISidedInvent
 
     @Override
     public boolean func_102008_b(int slot, ItemStack stack, int side) {
-        return false;
+        return ModConfig.allowExternalExtraction;
     }
     /** Used by the optional startup self-test. */
     public List<String> debugDump() {
@@ -266,6 +278,7 @@ public class TileEntitySimpleTerminal extends TileEntity implements ISidedInvent
         return lines;
     }
 }
+
 
 
 
