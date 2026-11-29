@@ -316,9 +316,15 @@ public final class InventoryRef {
         } catch (Throwable t) {
             name = "?";
         }
-        return name + "@" + (tile == null ? "?" : tile.field_145851_c + "," + tile.field_145848_d + "," + tile.field_145849_e);
+        String cls = tile == null ? "?" : tile.getClass()
+            .getName();
+        return name + "@" + (tile == null ? "?" : tile.field_145851_c + "," + tile.field_145848_d + "," + tile.field_145849_e)
+            + " ["
+            + cls
+            + "]";
     }
 }
+
 
 
 
