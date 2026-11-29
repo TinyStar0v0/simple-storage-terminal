@@ -21,8 +21,8 @@ import com.simpleterminal.ModConfig;
 import com.simpleterminal.SimpleTerminalMod;
 import com.simpleterminal.container.ContainerSimpleTerminal;
 import com.simpleterminal.network.MessageSnapshot;
+import com.simpleterminal.storage.ItemKey;
 import com.simpleterminal.storage.NetworkEntry;
-import com.simpleterminal.ModConfig;
 import com.simpleterminal.storage.StorageNetwork;
 
 /** The terminal block's server-side state. */
@@ -33,8 +33,20 @@ public class TileEntitySimpleTerminal extends TileEntity implements ISidedInvent
     private int tickCounter;
     private int facing = 2;
     private List<NetworkEntry> cachedEntries = new ArrayList<>();
+    private List<ExternalSlot> externalSlots = new ArrayList<>();
     private long cacheTime = Long.MIN_VALUE;
     private boolean cacheReady;
+
+    private static final class ExternalSlot {
+
+        final NetworkEntry entry;
+        final int offset;
+
+        ExternalSlot(NetworkEntry entry, int offset) {
+            this.entry = entry;
+            this.offset = offset;
+        }
+    }
 
     public StorageNetwork getNetwork() {
         if (network == null && func_145831_w() != null) {
@@ -126,6 +138,7 @@ public class TileEntitySimpleTerminal extends TileEntity implements ISidedInvent
         viewers.clear();
         network = null;
         cachedEntries.clear();
+        externalSlots.clear();
         cacheReady = false;
     }
 
@@ -153,22 +166,54 @@ public class TileEntitySimpleTerminal extends TileEntity implements ISidedInvent
     }
 
     private void cacheEntries(StorageNetwork net) {
-        cachedEntries = new ArrayList<>(net.getEntries());
+        // Keep external slot indices stable. A pipe/Tinkers station may cache a
+        // slot number while the network list is re-sorted; rebuilding the list
+        // from scratch makes those readers point at the wrong item. Preserve old
+        // positions, turn removed items into empty slots, and append new keys.
+        Map<ItemKey, NetworkEntry> fresh = new HashMap<>();
+        for (NetworkEntry entry : net.getEntries()) fresh.put(entry.key, entry);
+        List<NetworkEntry> stable = new ArrayList<>(cachedEntries.size());
+        for (NetworkEntry old : cachedEntries) {
+            if (old == null) {
+                stable.add(null);
+                continue;
+            }
+            NetworkEntry current = fresh.remove(old.key);
+            stable.add(current);
+        }
+        for (NetworkEntry entry : net.getEntries()) {
+            if (fresh.remove(entry.key) != null) stable.add(entry);
+        }
+        cachedEntries = stable;
+
+        // Expose one stack per 64 items so IInventory readers (Tinkers'
+        // Crafting Station, pipes) do not clamp a 128-item type to a single 64.
+        List<ExternalSlot> slots = new ArrayList<>();
+        for (NetworkEntry entry : stable) {
+            if (entry == null || entry.count <= 0) continue;
+            int chunks = (int) ((entry.count + 63L) / 64L);
+            for (int chunk = 0; chunk < chunks; chunk++) {
+                slots.add(new ExternalSlot(entry, chunk * 64));
+            }
+        }
+        externalSlots = slots;
     }
 
     @Override
     public int func_70302_i_() {
         ensureCache();
-        return cachedEntries.size();
+        return externalSlots.size();
     }
 
     @Override
     public ItemStack func_70301_a(int slot) {
         ensureCache();
-        if (slot < 0 || slot >= cachedEntries.size()) return null;
-        NetworkEntry entry = cachedEntries.get(slot);
+        if (slot < 0 || slot >= externalSlots.size()) return null;
+        ExternalSlot view = externalSlots.get(slot);
+        NetworkEntry entry = view.entry;
+        if (entry == null || entry.count <= view.offset) return null;
         ItemStack stack = entry.display.func_77946_l();
-        stack.field_77994_a = (int) Math.min(entry.count, 64L);
+        stack.field_77994_a = (int) Math.min(entry.count - view.offset, 64L);
         return stack;
     }
 
@@ -176,12 +221,13 @@ public class TileEntitySimpleTerminal extends TileEntity implements ISidedInvent
     public ItemStack func_70298_a(int slot, int amount) {
         if (!ModConfig.allowExternalExtraction || amount <= 0) return null;
         ensureCache();
-        if (slot < 0 || slot >= cachedEntries.size()) return null;
-        NetworkEntry entry = cachedEntries.get(slot);
-        if (entry.count <= 0) return null;
+        if (slot < 0 || slot >= externalSlots.size()) return null;
+        ExternalSlot view = externalSlots.get(slot);
+        NetworkEntry entry = view.entry;
+        if (entry == null || entry.count <= view.offset) return null;
         StorageNetwork net = getNetwork();
         if (net == null) return null;
-        int want = Math.min(amount, (int) Math.min(entry.count, 64L));
+        int want = Math.min(amount, (int) Math.min(entry.count - view.offset, 64L));
         ItemStack taken = net.extract(entry.display, want);
         cacheEntries(net);
         if (func_145831_w() != null) cacheTime = func_145831_w().func_82737_E();
@@ -278,6 +324,9 @@ public class TileEntitySimpleTerminal extends TileEntity implements ISidedInvent
         return lines;
     }
 }
+
+
+
 
 
 
