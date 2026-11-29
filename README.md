@@ -3,7 +3,7 @@
 A small 1.7.10 Forge mod: place a **Simple Storage Terminal** block and it scans storage containers in a configurable radius, presenting their contents in an AE2-style item-management GUI. **No power, no cables, no AE2 dependency.**
 
 > Target: GTNH 2.9.2 / Forge 1.7.10-10.13.4.1614.
-> Version: `1.2.2`.
+> Version: `1.2.3`.
 > This repository contains source code only; no Mojang/Forge/GTNH jars are redistributed.
 
 ## Features
@@ -19,12 +19,12 @@ A small 1.7.10 Forge mod: place a **Simple Storage Terminal** block and it scans
 - With a stack on the cursor, **left click an empty grid cell** stores the whole stack; **right click** stores one item.
 - **Search clear**: `x` button, right-click the search field, `Esc`, or `Ctrl+Backspace`.
 - **Mouse wheel** scrolling via NEI's `IGuiHandleMouseWheel` when NEI is present, with a Forge `MouseEvent` fallback.
-- **External container view**: the terminal implements `ISidedInventory`; pipes/hoppers/other mods can read, insert, and (when `allowExternalExtraction` is true) extract. Reads use a 5-second cache to avoid polling lag.
+- **External container view**: the terminal implements `ISidedInventory`; pipes/hoppers/other mods can read, insert, and (when `allowExternalExtraction` is true) extract. Item types above 64 are exposed as multiple 64-sized external slots so Tinkers' Crafting Station and similar readers do not clamp 128 to one stack. Reads use a 5-second cache.
 - No power, no channels, no AE2.
 
 ## Install
 
-1. Put `simpleterminal-1.2.2.jar` in `mods/`; remove older versions.
+1. Put `simpleterminal-1.2.3.jar` in `mods/`; remove older versions.
 2. Install on both client and server.
 3. Find the block in the **Decoration Blocks** creative tab.
 
@@ -55,11 +55,11 @@ Iron Ingot  Glass  Iron Ingot
 | `acceptAllInventories` | true | Accept every `IInventory` in range |
 | `maxEntries` | 512 | Max item types synced to the client |
 | `allowExternalExtraction` | true | Allow pipes/hoppers to extract; set false if polling causes lag |
-| `blacklist` | empty | Tile class-name substrings never treated as storage (case-insensitive) |
+| `blacklist` | empty | Case-insensitive TileEntity class-name substrings |
 
 ### Blacklist
 
-`blacklist` is a list of **case-insensitive substrings** of the **TileEntity class name**. It is written by Forge as:
+`blacklist` is a list of **case-insensitive substrings** of the **TileEntity class name**. Forge writes it as:
 
 ```text
 S:blacklist <
@@ -76,7 +76,7 @@ Examples:
 
 Do **not** use a bare `gregtech` unless you want to blacklist GT storage too.
 
-To find a class name, run `/scterm dump` near the terminal; lines now include `[full.tile.ClassName]`. After editing the config, restart the game (Forge configs load in preInit).
+To find a class name, run `/scterm dump` near the terminal; lines include `[full.tile.ClassName]`. After editing the config, restart the game (Forge configs load in preInit).
 
 ## Build
 
@@ -88,7 +88,7 @@ The build is intentionally local/offline and is not a Gradle project. It needs:
 - `libs/NotEnoughItems-*.jar` (or edit `build.ps1` to point at your path).
 
 ```powershell
-powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -Version 1.2.2
+powershell -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -Version 1.2.3
 ```
 
 No Minecraft/Forge/NEI binaries are committed. The `stub/` directory only contains a compile-time LWJGL2 `GL11` stub.
